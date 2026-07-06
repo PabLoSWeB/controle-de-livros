@@ -1,0 +1,100 @@
+### Criar Livro 1
+POST http://localhost:8080/livro/salvar
+Content-Type: application/json
+
+{
+  "titulo": "Clean Code",
+  "autor": "Robert Martin"
+}
+
+###
+
+### Criar Livro 2
+POST http://localhost:8080/livro/salvar
+Content-Type: application/json
+
+{
+  "titulo": "Java Efetivo",
+  "autor": "Joshua Bloch"
+}
+
+###
+
+### Criar Livro 3
+POST http://localhost:8080/livro/salvar
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "autor": "Machado de Assis"
+}
+
+###
+
+### Listar Todos
+GET http://localhost:8080/livro/listar
+
+###
+
+### Buscar Livro ID 1 ou 4
+GET http://localhost:8080/livro/id/4
+
+###
+
+### Buscar Livro ID 2
+GET http://localhost:8080/livro/id/2
+
+###
+
+### Buscar Livro Inexistente
+GET http://localhost:8080/livro/id/999
+
+###
+
+### Buscar por Título
+GET http://localhost:8080/livro/titulo?titulo=Clean
+
+###
+
+### Buscar por Parte do Título
+GET http://localhost:8080/livro/titulo?titulo=Code
+
+###
+
+### Emprestar Livro ID 4
+PATCH http://localhost:8080/livro/emprestado/4
+
+###
+
+### Emprestar Novamente (Deve dar erro)
+PATCH http://localhost:8080/livro/emprestado/4
+
+###
+
+### Listar Emprestados
+GET http://localhost:8080/livro/emprestados
+
+###
+
+### Listar Disponíveis
+GET http://localhost:8080/livro/disponiveis
+
+###
+
+### Devolver Livro ID 
+PATCH http://localhost:8080/livro/devolver/4
+
+###
+
+### Devolver Novamente (Deve dar erro)
+PATCH http://localhost:8080/livro/devolver/1
+
+###
+
+### Deletar Livro ID 3
+DELETE http://localhost:8080/livro/deletar/3
+
+###
+
+### Buscar Livro Deletado
+GET http://localhost:8080/livro/id/3
