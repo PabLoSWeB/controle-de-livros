@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PutMapping;
 
 
 
@@ -83,6 +84,19 @@ public class LivroController {
     public ResponseEntity<List<Livros>> buscarPorAutorETitulo(@RequestParam String titulo) {
         return ResponseEntity.ok(livroService.buscarPorTitulo(titulo));
     }
-    
 
+    @PutMapping("/atualizar/{id}")
+public ResponseEntity<LivroResponseDto> atualizar(
+        @PathVariable Long id,
+        @Valid @RequestBody LivroRequestDto dto) {
+
+    Livros livroAtualizado = livroService.atualizarCompleto(id, dto);
+
+    return ResponseEntity.ok(new LivroResponseDto(
+        livroAtualizado.getTitulo(),
+        livroAtualizado.getAutor(),
+        livroAtualizado.getEmprestado()
+    ));
 }
+}
+    

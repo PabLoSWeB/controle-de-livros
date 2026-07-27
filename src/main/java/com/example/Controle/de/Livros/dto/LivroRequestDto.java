@@ -7,5 +7,7 @@ public record LivroRequestDto(
     String titulo,
 
     @NotBlank(message = "O autor é Obrigatório")
-    String autor
+    String autor,
+
+    Boolean emprestado
 ) {}

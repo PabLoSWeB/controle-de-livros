@@ -98,3 +98,12 @@ DELETE http://localhost:8080/livro/deletar/3
 
 ### Buscar Livro Deletado
 GET http://localhost:8080/livro/id/3
+
+### Atualizar Livro ID 1
+PUT http://localhost:8080/livro/atualizar/12
+Content-Type: application/json
+
+{
+  "titulo": "...",
+  "autor": "..."
+}

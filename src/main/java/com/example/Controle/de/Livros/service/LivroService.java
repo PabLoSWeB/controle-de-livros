@@ -75,6 +75,16 @@ public class LivroService {
         throw new LivroNaoEmprestadoException("Este livro foi devolvido!");
     }
 
+    public Livros atualizarCompleto(Long id, LivroRequestDto dto) {
+    Livros livros = buscarLivrosPorId(id);
+
+    livros.setTitulo(dto.titulo());
+    livros.setAutor(dto.autor());
+    livros.setEmprestado(dto.emprestado());
+
+    return livroRepository.save(livros);
+}
+
     public List<Livros> listarEmprestados (){
         return livroRepository.findByEmprestadoTrue();
     }
