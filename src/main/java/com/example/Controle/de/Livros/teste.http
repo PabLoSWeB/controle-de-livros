@@ -1,10 +1,78 @@
+### ===========================
+### AUTORES
+### ===========================
+
+### Criar Autor 1
+POST http://localhost:8080/autor/salvo
+Content-Type: application/json
+
+{
+  "nome": "Robert Martin"
+}
+
+###
+
+### Criar Autor 2
+POST http://localhost:8080/autor/salvo
+Content-Type: application/json
+
+{
+  "nome": "Joshua Bloch"
+}
+
+###
+
+### Criar Autor 3
+POST http://localhost:8080/autor/salvo
+Content-Type: application/json
+
+{
+  "nome": "Machado de Assis"
+}
+
+###
+
+### Listar Autores
+GET http://localhost:8080/autor/listar
+
+###
+
+### Buscar Autor por ID
+GET http://localhost:8080/autor/buscar/1
+
+###
+
+### Buscar Autor por Nome
+GET http://localhost:8080/autor/nome?nome=Robert
+
+###
+
+### Atualizar Autor
+PUT http://localhost:8080/autor/trocar/1
+Content-Type: application/json
+
+{
+  "nome": "Robert C. Martin"
+}
+
+###
+
+### Deletar Autor Inexistente (deve retornar erro)
+DELETE http://localhost:8080/autor/deletar/999
+
+###
+
+### ===========================
+### LIVROS
+### ===========================
+
 ### Criar Livro 1
 POST http://localhost:8080/livro/salvar
 Content-Type: application/json
 
 {
   "titulo": "Clean Code",
-  "autor": "Robert Martin"
+  "autorId": 1
 }
 
 ###
@@ -15,7 +83,7 @@ Content-Type: application/json
 
 {
   "titulo": "Java Efetivo",
-  "autor": "Joshua Bloch"
+  "autorId": 2
 }
 
 ###
@@ -26,84 +94,97 @@ Content-Type: application/json
 
 {
   "titulo": "Dom Casmurro",
-  "autor": "Machado de Assis"
+  "autorId": 3
 }
 
 ###
 
-### Listar Todos
+### Listar Todos os Livros
 GET http://localhost:8080/livro/listar
 
 ###
 
-### Buscar Livro ID 1 ou 4
-GET http://localhost:8080/livro/id/4
+### Buscar Livro por ID
+GET http://localhost:8080/livro/id/1
 
 ###
 
-### Buscar Livro ID 2
-GET http://localhost:8080/livro/id/2
-
-###
-
-### Buscar Livro Inexistente
+### Buscar Livro inexistente
 GET http://localhost:8080/livro/id/999
 
 ###
 
-### Buscar por Título
+### Buscar Livro por título
 GET http://localhost:8080/livro/titulo?titulo=Clean
 
 ###
 
-### Buscar por Parte do Título
+### Buscar Livro por parte do título
 GET http://localhost:8080/livro/titulo?titulo=Code
 
 ###
 
-### Emprestar Livro ID 4
-PATCH http://localhost:8080/livro/emprestado/4
-
-###
-
-### Emprestar Novamente (Deve dar erro)
-PATCH http://localhost:8080/livro/emprestado/4
-
-###
-
-### Listar Emprestados
-GET http://localhost:8080/livro/emprestados
-
-###
-
-### Listar Disponíveis
+### Listar Livros Disponíveis
 GET http://localhost:8080/livro/disponiveis
 
 ###
 
-### Devolver Livro ID 
-PATCH http://localhost:8080/livro/devolver/4
+### Emprestar Livro
+PATCH http://localhost:8080/livro/emprestado/2
 
 ###
 
-### Devolver Novamente (Deve dar erro)
+### Emprestar novamente (deve dar erro)
+PATCH http://localhost:8080/livro/emprestado/1
+
+###
+
+### Listar Livros Emprestados
+GET http://localhost:8080/livro/emprestados
+
+###
+
+### Devolver Livro
 PATCH http://localhost:8080/livro/devolver/1
 
 ###
 
-### Deletar Livro ID 3
+### Devolver novamente (deve dar erro)
+PATCH http://localhost:8080/livro/devolver/1
+
+###
+
+### Atualizar Livro
+PUT http://localhost:8080/livro/atualizar/1
+Content-Type: application/json
+
+{
+  "titulo": "Clean Code - 2ª Edição",
+  "autorId": 1,
+  "emprestado": false
+}
+
+###
+
+### Buscar Livro Atualizado
+GET http://localhost:8080/livro/id/1
+
+###
+
+### Paginação
+GET http://localhost:8080/livro/page?page=0&size=2
+
+###
+
+### Segunda Página
+GET http://localhost:8080/livro/page?page=1&size=2
+
+###
+
+### Deletar Livro
 DELETE http://localhost:8080/livro/deletar/3
 
 ###
 
-### Buscar Livro Deletado
+### Buscar Livro Deletado (deve retornar erro)
 GET http://localhost:8080/livro/id/3
-
-### Atualizar Livro ID 1
-PUT http://localhost:8080/livro/atualizar/12
-Content-Type: application/json
-
-{
-  "titulo": "...",
-  "autor": "..."
-}
